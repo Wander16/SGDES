@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relatório de Usuários</title>
+  <link rel="stylesheet" href="css/relatorios.css" />
+  <link rel="stylesheet" href="css/relatorios.usuarios.css" />
+  
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Relatório de Usuários</h1>
+  
+<!-- Filtros -->
+<section class="filtros">
+  <form id="form-relatorio" class="form-filtros">
+
+    <div class="grupo">
+      <label>Período</label>
+      <div class="inline">
+        <input type="date" id="data-inicio">
+        <span>até</span>
+        <input type="date" id="data-fim">
+      </div>
+    </div>
+
+    <div class="grupo">
+      <label for="filtro-nome">Nome</label>
+      <input type="text" id="filtro-nome" placeholder="Digite o nome">
+    </div>
+
+    <div class="grupo">
+      <label for="status">Status</label>
+      <select id="status">
+        <option value="">Todos</option>
+        <option value="ativo">Ativo</option>
+        <option value="inativo">Inativo</option>
+      </select>
+    </div>
+
+    <div class="grupo">
+      <label for="perfil">Perfil</label>
+      <select id="perfil">
+        <option value="">Todos</option>
+        <option value="administrador">Administrador</option>
+        <option value="usuario">Usuário</option>
+      </select>
+    </div>
+
+    <div class="grupo">
+      <label for="cargo">Cargo</label>
+      <select id="cargo">
+        <option value="">Todos</option>
+      </select>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="btn btn-definir">Gerar Relatório</button>
+      <button type="reset" class="btn btn-definir">Limpar</button>
+    </div>
+
+  </form>
+</section>
+
+
+    <!-- Resultados -->
+    <section class="resultados">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Status</th>
+            <th>Perfil</th>
+            <th>Cargo</th>
+            <th>Data de Cadastro</th> <!-- nova coluna -->
+          </tr>
+        </thead>
+        <tbody id="tabela-usuarios">
+          <!-- Linhas preenchidas dinamicamente -->
+        </tbody>
+      </table>
+
+      <!-- Total de usuários -->
+      <p id="total-usuarios"><strong>Total de usuários:</strong> 0</p>
+    </section>
+
+    <div class="paginacao"></div>
+
+
+    <!-- Ações -->
+    <section class="acoes-relatorio">
+      <button class="btn btn-definir">Exportar PDF</button>
+      <button class="btn btn-definir">Exportar Excel</button>
+      <button class="btn btn-definir">Gerar Gráfico</button>
+    </section>
+
+    <!-- Área do gráfico -->
+    <section class="grafico">
+      <canvas id="graficoUsuarios"></canvas>
+    </section>
+
+    <a class="link" href="relatorios.html">Voltar</a>
+    <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+  </main>
+
+  <!-- Bibliotecas externas necessárias -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Seu JS -->
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/relatorios.usuarios.js"></script>
+</body>
+</html>

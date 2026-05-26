@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relatório de Estoque</title>
+  <link rel="stylesheet" href="css/relatorios.css" />
+    <link rel="stylesheet" href="css/relatorios.estoques.css" />
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Relatório de Estoque</h1>
+
+    <!-- Filtros -->
+<section class="filtros">
+  <form id="form-filtro-estoque" class="form-filtros">
+
+    <div class="grupo">
+      <label>Período de Vencimento</label>
+      <div class="inline">
+        <input type="date" id="filtro-vencimento-inicio">
+        <span>até</span>
+        <input type="date" id="filtro-vencimento-fim">
+      </div>
+    </div>
+
+    <div class="grupo grande">
+      <label for="filtro-produto">Produto</label>
+      <input type="text" id="filtro-produto" placeholder="Digite o nome do produto">
+    </div>
+
+    <div class="grupo">
+      <label for="filtro-codigo">Código</label>
+      <input type="text" id="filtro-codigo" placeholder="Digite o código do produto">
+    </div>
+
+    <div class="grupo">
+      <label>Categoria</label>
+      <select id="filtro-categoria">
+        <option value="">Todas</option>
+      </select>
+    </div>
+
+    <div class="grupo">
+      <label for="filtro-lote">Lote</label>
+      <input type="text" id="filtro-lote" placeholder="Digite o lote do produto">
+    </div>
+
+    <div class="grupo">
+      <label>Status</label>
+      <select id="filtro-status">
+        <option value="">Todos</option>
+        <option value="Disponível">Disponível</option>
+        <option value="Indisponível">Indisponível</option>
+      </select>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="btn">Gerar Relatorio</button>
+      <button type="reset" class="btn btn-cancelar">Limpar</button>
+    </div>
+
+  </form>
+</section>
+
+    <!-- Tabela de Estoque -->
+    <section class="resultados">
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Código</th>
+            <th>Categoria</th>
+            <th>Lote</th>
+            <th>Quantidade Disponível</th>
+            <th>Valor Unitário</th>
+            <th>Data de Vencimento</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-estoque">
+          <!-- Linhas preenchidas dinamicamente -->
+        </tbody>
+      </table>
+
+      <p id="total-produtos"><strong>Total de Produtos:</strong> 0</p>
+    </section>
+
+      <div class="paginacao"></div>
+
+    <!-- Ações -->
+    <section class="acoes-relatorio">
+      <button class="btn" id="btnPDF">Exportar PDF</button>
+      <button class="btn" id="btnExcel">Exportar Excel</button>
+      <button class="btn" id="btnGrafico">Gerar Gráfico</button>
+    </section>
+
+    <!-- Gráfico -->
+    <section class="grafico">
+      <canvas id="graficoEstoque"></canvas>
+    </section>
+
+    <!-- Links -->
+    <a class="link" href="relatorios.html">Voltar</a>
+    <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+  </main>
+
+  <!-- Bibliotecas externas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- JS -->
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/relatorios.estoques.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+/* Página de recuperação de senha */
+/* ============================
+   RESET BÁSICO
+============================ */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* ============================
+   CARD (caixa central)
+============================ */
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 350px; /* largura fixa para login e recuperação */
+}
+
+/* ============================
+   TÍTULO
+============================ */
+.app-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ============================
+   FORMULÁRIO
+============================ */
+.form-group {
+  margin-bottom: 15px;
+}
+
+/* Campos de texto (usuário, senha e e-mail) */
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  width: 100%;        /* ocupa toda a largura da caixa */
+  padding: 10px;      /* espaçamento interno */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* ============================
+   BOTÃO
+============================ */
+.btn {
+  width: 100%;
+  padding: 10px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #555;
+}
+
+/* ============================
+   LINK (voltar ao login)
+============================ */
+.link {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  color: #333;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

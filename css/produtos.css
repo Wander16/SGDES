@@ -1,0 +1,146 @@
+/* Produtos Intermediarios */
+body.auth {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 350px;
+  text-align: center;
+}
+
+.app-title {
+  margin-bottom: 20px;
+}
+
+.descricao {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.form-row .btn {
+  flex: 1;
+}
+
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 10px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #555;
+}
+
+.link {
+  display: block;
+  margin-top: 15px;
+  color: #333;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+
+
+/* Produtos Gerenciar */
+/* Container com rolagem horizontal */
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+/* Tabela com layout fixo */
+.tabela-fixed {
+  width: 100%;
+  table-layout: fixed;   /* distribui largura conforme colunas */
+  border-collapse: collapse;
+  min-width: 900px;      /* força rolagem em telas estreitas */
+}
+
+.tabela-fixed th,
+.tabela-fixed td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+  white-space: normal;     /* permite quebra de linha */
+  word-break: break-word;  /* quebra palavras longas */
+}
+
+
+/* Cabeçalho */
+.tabela-fixed th {
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Larguras por coluna */
+.col-nome       { width: 220px; }
+.col-codigo     { width: 100px; }
+.col-categoria  { width: 200px; }
+.col-lote       { width: 120px; }
+.col-vencimento { width: 120px; }
+.col-quantidade { width: 100px; }
+.col-valor      { width: 100px; }
+.col-acoes      { width: 140px; }
+
+/* Botões de ação */
+.btn-acao {
+  padding: 6px 10px;
+  margin: 0 4px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-acao:hover { background: #555; }
+.btn-acao.excluir { background: #a00; }
+.btn-acao.excluir:hover { background: #c00; }
+
+.mensagem {
+  padding: 20px 30px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  text-align: center;
+  min-width: 250px;
+  animation: fadeIn 0.3s ease;
+}
+
+.mensagem-sucesso { background: #28a745; } /* verde */
+.mensagem-info { background: #007bff; }    /* azul */
+.mensagem-erro { background: #dc3545; }    /* vermelho */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+

@@ -1,0 +1,206 @@
+/* Reaproveita o padrão global do sistema */
+body.auth {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.card {
+  background: #fff;
+  padding: 2rem;
+  margin-top: 3rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 755px;
+  text-align: left; /* 👉 força conteúdo interno a alinhar à esquerda */
+}
+
+.app-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #333;
+}
+
+/* Botões seguem padrão do sistema */
+.btn {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #555; /* leve contraste no hover */
+}
+
+/* Container dos botões lado a lado */
+.form-buttons {
+  display: flex;
+  justify-content: center; /* centraliza os botões */
+  gap: 1rem;               /* espaço entre eles */
+  margin-top: 1rem;
+}
+
+/* Link voltar ao Dashboard centralizado */
+.link {
+  display: block;
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 1rem;
+  font-family: Arial, sans-serif;
+  color: #333;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Estilos específicos da página de configurações */
+.config-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #444;
+}
+
+/* Tabela de permissões */
+.permissoes-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.permissoes-table th,
+.permissoes-table td {
+  border: 1px solid #ddd;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.permissoes-table th {
+  background: #333;
+  color: #fff;
+  font-weight: bold;
+}
+
+.permissoes-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+  color: #333;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+/* Labels dos formulários fora do modal */
+.card label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: normal;
+  text-align: center;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  width: 100%;        /* ocupa toda a largura da caixa */
+  padding: 10px;      /* espaçamento interno */
+  height: 40px;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+select.input,
+select.select-padronizado {
+  width: 45%;
+  display: block;      /* força comportamento de bloco */
+  margin: 0 auto;      /* centraliza horizontalmente */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+  appearance: none;
+}
+
+
+select.input:focus {
+  border-color: #0078d7;
+  outline: none;
+  box-shadow: 0 0 4px rgba(0, 120, 215, 0.5);
+}
+
+/* Tabela de auditoria (mesmo padrão da de permissões) */
+.auditoria-table {
+width: 100%;
+border-collapse: collapse;
+margin-bottom: 1.5rem;
+}
+
+.auditoria-table th,
+.auditoria-table td {
+border: 1px solid #ddd;
+padding: 0.75rem;
+text-align: center;
+}
+
+.auditoria-table th {
+background: #333;
+color: #fff;
+font-weight: bold;
+}
+
+.auditoria-table td:first-child {
+text-align: left;
+font-weight: 500;
+color: #333;
+}
+
+
+.tabela-container {
+  display: flex;
+  flex-direction: column;   /* 👉 elementos em coluna */
+  align-items: flex-start;  /* 👉 alinha tudo à esquerda */
+  width: 100%;
+}
+
+.tabela-container .paginacao {
+  margin-top: 10px;
+  text-align: left !important; /* força alinhamento à esquerda */
+  display: block;              /* garante que ocupe toda a largura */
+}
+.paginacao button {
+  margin: 2px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.paginacao button.ativo {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}
+
+.versao-sistema,
+.copyright,
+.desenvolvedor {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 0.9rem;
+}

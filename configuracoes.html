@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configurações do Sistema</title>
+  <link rel="stylesheet" href="css/configuracoes.css" />
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Configurações do Sistema</h1>
+
+    <!-- Seleciona Usuário -->
+    <section class="conteudo">
+      <div class="form">
+        <div class="form-group">
+          <label for="select-usuario">Escolha o usuário:</label>
+          <select id="select-usuario" class="input"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Permissões Individuais -->
+    <section class="config-section">
+      <h2>Permissões do Usuário</h2>
+
+      <div id="aviso-auto-edicao" class="alert alert-warning" style="display: none; margin-bottom: 15px;">
+    </div>
+
+      <div id="form-permissoes" class="form">
+        <table class="permissoes-table">
+          <thead>
+            <tr>
+              <th>Funcionalidade</th>
+              <th>Administrador</th>
+              <th>Usuário</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Gerenciar Usuários</td><td><input type="checkbox" class="admin" /></td><td><input type="checkbox" class="user" /></td></tr>
+            <tr><td>Gerenciar Produtos</td><td><input type="checkbox" class="admin" /></td><td><input type="checkbox" class="user" /></td></tr>
+            <tr><td>Gerenciar Fornecedores</td><td><input type="checkbox" class="admin" /></td><td><input type="checkbox" class="user" /></td></tr>
+            <tr><td>Gerenciar Vendas</td><td><input type="checkbox" class="admin" /></td><td><input type="checkbox" class="user" /></td></tr>
+            <tr><td>Gerenciar Estoque</td><td><input type="checkbox" class="admin" /></td><td><input type="checkbox" class="user" /></td></tr>
+            <tr><td>Acesso aos Relatórios</td><td><input type="checkbox" class="admin" /></td><td><input type="checkbox" class="user" /></td></tr>
+            <tr><td>Acesso às Configurações</td><td><input type="checkbox" class="admin" /></td><td><input type="checkbox" class="user" /></td></tr>
+            <tr><td>Acesso ao Suporte Técnico</td><td><input type="checkbox" class="admin" /></td><td><input type="checkbox" class="user" /></td></tr>
+          </tbody>
+        </table>
+
+        <div class="form-buttons">
+          <button type="button" id="btn-salvar" class="btn">Salvar Configurações</button>
+          <button type="button" id="btn-reset" class="btn">Limpar Configurações</button>
+          <button type="button" id="btn-selecionar-tudo" class="btn">Selecionar Tudo</button>
+          <button type="button" id="btn-desmarcar-tudo" class="btn">Desmarcar Tudo</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Auditoria -->
+   <section class="config-section">
+  <h2>Logs do Sistema</h2>
+ 
+  <div class="search-box mb-3">
+    <input type="text" id="filtro-auditoria" class="form-control" placeholder="🔍 Pesquisar na auditoria (usuário, ação, data ou detalhe...)">
+</div>
+
+  <table id="tabela-auditoria" class="permissoes-table">
+    <thead>
+      <tr>
+        <th>Data/Hora</th>
+        <th>Usuário</th>
+        <th>Email</th>
+        <th>Ação</th>
+        <th>Detalhes</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Controles de paginação -->
+  <div id="paginacao" class="paginacao"></div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    carregarauditoria(1, 10); // primeira página, 10 registros por página
+  });
+</script>
+
+<div class="form-buttons">
+  <button type="button" id="btn-export-pdf" class="btn">Exportar PDF</button>
+  <button type="button" id="btn-export-excel" class="btn">Exportar Excel</button>
+  <button type="button" id="btn-limpar-auditoria" class="btn">Limpar Auditoria</button>
+  <button type="button" id="btn-backup" class="btn">Fazer Backup</button>
+  <button type="button" id="btn-restaurar" class="btn">Restaurar Backup</button>
+</div>
+
+<!-- Backup do Sistema -->
+<section class="config-section">
+  <h2>Backup do Sistema</h2>
+  <div class="form-buttons">
+    <button type="button" id="btn-backup-sistema" class="btn">Fazer Backup do Sistema</button>
+    <button type="button" id="btn-restaurar-sistema" class="btn">Restaurar Backup do Sistema</button>
+  </div>
+</section>
+
+
+    <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+    <p class="versao-sistema">Sobre o Sistema: Versão do sistema: 1.0.0</p>
+    <p class="desenvolvedor">Desenvolvido por: Wander Wille Rodrigues de Oliveira & Carlos Alberto Marques da Silva</p>
+    <p class="copyright">© Copyright 2026. Projeto Integrador III</p>
+  </main>
+
+  <!-- Bibliotecas externas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/configuracoes.js"></script>
+</body>
+</html>

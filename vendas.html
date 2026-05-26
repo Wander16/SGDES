@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerenciar Vendas</title>
+  <link rel="stylesheet" href="css/vendas.css" />
+
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Gerenciamento de Vendas</h1>
+
+    <!-- Área de mensagens -->
+    <div id="mensagem" style="display:none;"></div>
+
+    <!-- Formulário de Venda -->
+    <form id="form-venda" class="form">
+      <div class="form-group">
+        <label for="produto">Produto:</label>
+        <select id="produto" class="input" required>
+          <!-- Opções carregadas do LocalStorage -->
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" class="input" min="1" required />
+      </div>
+
+      <div class="form-group">
+        <button type="submit" class="btn">Registrar Venda</button>
+        <button type="button" id="cancelar-venda" class="btn btn-cancelar">Cancelar Venda</button>
+      </div>
+    </form>
+
+    <!-- Tabela de Vendas -->
+    <div class="tabela-container">
+      <table class="tabela-fixed">
+        <thead>
+          <tr>
+            <th class="col-produto">Produto</th>
+            <th class="col-quantidade">Quantidade</th>
+            <th class="col-valor-unit">Valor Unitário</th>
+            <th class="col-valor-total">Valor Total</th>
+            <th class="col-data">Data da Venda</th>
+            <th class="col-acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista-vendas">
+          <!-- Vendas carregadas dinamicamente -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginação --> 
+     <div id="paginacao" class="paginacao"></div>
+
+    <!-- Links -->
+
+
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/vendas.js"></script>
+  
+    <a class="link" href="produtos.gerenciar.html">Voltar ao Gerenciamento de Produtos</a>
+    <a class="link" href="estoque.html">Voltar ao Estoque</a>
+    <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+  </main>
+</body>
+</html>

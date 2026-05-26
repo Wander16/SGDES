@@ -1,0 +1,25 @@
+.tabela-container {
+  display: block; /* garante que tabela e paginação fiquem em coluna */
+  width: 100%;
+}
+
+.card .paginacao {
+  text-align: left !important; /* força alinhamento só da paginação */
+  display: block;
+}
+
+.paginacao {
+  margin-top: 10px;
+}
+
+.paginacao button {
+  margin: 2px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.paginacao button.ativo {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}

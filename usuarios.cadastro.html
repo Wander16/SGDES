@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastrar Usuário</title>
+  <link rel="stylesheet" href="css/usuarios.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/recuperar.css" />
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Cadastro de Usuário</h1>
+
+    <!-- 🔔 Container de mensagens -->
+    <div id="mensagem"></div>
+
+    <form id="form-usuario" class="form" autocomplete="off">
+      <div class="form-group">
+        <label for="nome">Nome de Usuário:</label>
+        <input type="text" id="nome" name="nome" class="input" placeholder="Digite o nome de usuário" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" class="input" placeholder="Digite seu e-mail" required />
+      </div>
+
+      <!-- Novo campo Perfil -->
+      <div class="form-group">
+        <label for="perfil">Perfil:</label>
+        <select id="perfil" name="perfil" class="input">
+          <option value="Administrador">Administrador</option>
+          <option value="Usuário">Usuário</option>
+        </select>
+      </div>
+
+      <!-- Novo campo Função/Cargo -->
+      <div class="form-group">
+        <label for="cargo">Função/Cargo:</label>
+        <input type="text" id="cargo" name="cargo" class="input" placeholder="Ex: Gerente, Analista, Vendedor" />
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha:</label>
+        <input type="password" id="senha" name="senha" class="input" placeholder="Digite sua senha" required />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmar">Confirmar Senha:</label>
+        <input type="password" id="confirmar" name="confirmar" class="input" placeholder="Confirme sua senha" required />
+      </div>
+
+      <!-- Campo oculto para registrar a data de cadastro -->
+      <input type="hidden" id="dataCadastro" name="dataCadastro" />
+
+      <div class="form-row">
+        <button type="submit" class="btn">Cadastrar</button>
+        <button type="reset" class="btn">Limpar</button>
+      </div>
+
+      <a class="link" href="usuarios.gerenciar.html">Gerenciar Usuários</a>
+      <a class="link" href="usuarios.html">Voltar</a>
+      <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+    </form>
+  </main>
+
+  <script>
+    // Preenche automaticamente o campo oculto com a data atual
+    document.addEventListener("DOMContentLoaded", () => {
+      const campoData = document.getElementById("dataCadastro");
+      if (campoData) {
+        const hoje = new Date().toISOString().split("T")[0]; // formato YYYY-MM-DD
+        campoData.value = hoje;
+      }
+    });
+  </script>
+
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/usuarios.js"></script>
+</body>
+</html>

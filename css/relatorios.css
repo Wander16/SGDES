@@ -1,0 +1,177 @@
+/* Layout base */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+/* Container principal */
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 1540px;
+  margin: 30px auto;
+}
+
+/* Títulos */
+.app-title {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #333;
+  text-align: center;
+}
+
+/* Botões */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 5px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #555;
+}
+
+/* Links "Voltar" centralizados e um embaixo do outro */
+.link {
+  display: block;        /* força cada link a ocupar uma linha */
+  margin-top: 10px;      /* espaço entre eles */
+  color: #333;
+  text-decoration: none;
+  text-align: center;    /* centraliza o texto */
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+
+/* Tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Área de filtros */
+.filtros {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+/* Formulário */
+.form-filtros {
+  width: 100%;
+  max-width: 600px; /* 🔥 igual ao da tela de usuários */
+}
+
+/* Cada grupo */
+.grupo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Labels */
+.grupo label {
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Inputs */
+.grupo input,
+.grupo select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Período (único ponto diferente) */
+.inline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.inline span {
+  font-size: 0.9rem;
+}
+
+/* Botões */
+.acoes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+
+/* Área de ações */
+.acoes-relatorio {
+  margin-top: 20px;
+}
+
+/* Área do gráfico */
+.grafico {
+  margin-top: 30px;
+  text-align: center;
+}
+
+#graficoUsuarios {
+  max-width: 500px;
+  margin: auto;
+}
+
+#graficoProdutos {
+  max-width: 500px;
+  margin: 0 auto; /* centraliza */
+}
+
+#graficoFornecedores {
+  max-width: 500px;
+  margin: 0 auto; /* centraliza */
+}
+
+#graficoVendas {
+  max-width: 500px;
+  margin: 0 auto; /* centraliza */
+}
+
+#graficoEstoque {
+  max-width: 500px;
+  margin: 0 auto; /* centraliza */
+}
+
+

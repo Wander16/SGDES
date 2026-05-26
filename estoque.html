@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="css/estoque.css" />
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Controle de Estoque</h1>
+
+    <!-- Mensagem -->
+    <div id="mensagem" style="display:none;"></div>
+
+    <!-- Formulário de Movimentação -->
+    <form id="form-movimentacao" class="form">
+      <div class="form-group">
+        <label for="produto">Produto:</label>
+        <select id="produto" class="input" required>
+          <!-- Produtos carregados do LocalStorage -->
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tipo">Tipo:</label>
+        <select id="tipo" class="input" required>
+          <option value="">Selecione</option>
+          <option value="Entrada">Entrada</option>
+          <option value="Saída">Saída</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" class="input" min="1" required />
+      </div>
+
+      <div class="form-group">
+        <label for="valorUnitario">Valor Unitário:</label>
+        <input type="number" id="valorUnitario" class="input" min="0" step="0.01" required />
+      </div>
+
+      <div class="form-group">
+        <button type="submit" class="btn">Registrar Movimentação</button>
+        <button type="button" class="btn btn-cancelar" id="cancelar-movimentacao">Cancelar</button>
+      </div>
+    </form>
+
+    <!-- Tabela de Estoque -->
+    <div class="tabela-container">
+      <table class="tabela tabela-fixed">
+        <thead>
+          <tr>
+            <th class="col-produto">Produto</th>
+            <th class="col-tipo">Tipo</th>
+            <th class="col-quantidade">Quantidade</th>
+            <th class="col-valor-unit">Valor Unitário</th>
+            <th class="col-valor-total">Valor Total</th>
+            <th class="col-data">Data</th>
+            <th class="col-saldo">Estoque Disponível</th>
+            <th class="col-acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista-estoque">
+          <!-- Movimentações carregadas dinamicamente -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="paginacao" class="paginacao"></div>
+
+  <!-- Modal de Edição -->
+  <div id="modal-edicao-movimentacao" class="modal">
+    <div class="modal-content">
+      <h2>Editar Movimentação</h2>
+      <form id="form-edicao-movimentacao">
+        <input type="hidden" id="edit-id" />
+
+        <div class="form-group">
+          <label for="edit-produto">Produto:</label>
+          <select id="edit-produto" class="input" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-tipo">Tipo:</label>
+          <select id="edit-tipo" class="input" required>
+            <option value="Entrada">Entrada</option>
+            <option value="Saída">Saída</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-quantidade">Quantidade:</label>
+          <input type="number" id="edit-quantidade" class="input" min="1" required />
+        </div>
+
+        <div class="form-group">
+          <label for="edit-valorUnitario">Valor Unitário:</label>
+          <input type="number" id="edit-valorUnitario" class="input" min="0" step="0.01" required />
+        </div>
+
+        <div class="form-group">
+          <button type="submit" class="btn">Salvar</button>
+          <button type="button" class="btn btn-cancelar" id="btn-cancelar-edicao">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/estoque.js"></script>
+
+  <a class="link" href="produtos.gerenciar.html">Voltar ao Gerenciamento de Produtos</a>
+  <a class="link" href="vendas.html">Voltar ao Vendas</a>
+  <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+  </main>
+</body>
+</html>

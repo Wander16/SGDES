@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastrar Fornecedor</title>
+  <link rel="stylesheet" href="css/fornecedores.css" />
+  <link rel="stylesheet" href="css/fornecedores.gerencia.css" />
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/recuperar.css">
+  <link rel="stylesheet" href="css/usuarios.css">
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Cadastro de Fornecedor</h1>
+
+    <!-- 🔔 Container de mensagens -->
+    <div id="mensagem"></div>
+
+    <form id="form-fornecedor" class="form" autocomplete="off">
+      <div class="form-group">
+        <label for="nome">Nome do Fornecedor:</label>
+        <input type="text" id="nome" name="nome" class="input" placeholder="Digite o nome" required />
+      </div>
+
+      <div class="form-group">
+        <label for="cnpj">CNPJ:</label>
+        <input type="text" id="cnpj" name="cnpj" class="input"
+               placeholder="Digite o CNPJ" required
+               oninput="aplicarMascaraCNPJ(this)" />
+      </div>
+
+      <div class="form-group">
+        <label for="telefone">Telefone:</label>
+        <input type="tel" id="telefone" name="telefone" class="input"
+               placeholder="Digite o telefone" required
+               oninput="aplicarMascaraTelefone(this)" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" class="input" placeholder="Digite o e-mail" required />
+      </div>
+
+      <div class="form-group">
+        <label for="endereco">Endereço:</label>
+        <input type="text" id="endereco" name="endereco" class="input" placeholder="Digite o endereço" required />
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status:</label>
+        <select id="status" name="status" class="input" required>
+          <option value="Ativo">Ativo</option>
+          <option value="Inativo">Inativo</option>
+        </select>
+      </div>
+
+      <!-- Campo oculto para registrar a data de cadastro -->
+      <input type="hidden" id="dataCadastroFornecedor" name="dataCadastroFornecedor" />
+
+      <div class="form-row">
+        <button type="submit" class="btn">Cadastrar</button>
+        <button type="reset" class="btn">Limpar</button>
+      </div>
+    </form>
+
+    <a class="link" href="fornecedores.gerenciar.html">Gerenciar Fornecedores</a>
+    <a class="link" href="fornecedores.html">Voltar</a>
+    <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+  </main>
+
+  <script>
+    // Preenche automaticamente o campo oculto com a data atual no formato DD-MM-AAAA
+    document.addEventListener("DOMContentLoaded", () => {
+      const campoData = document.getElementById("dataCadastroFornecedor");
+      if (campoData) {
+        const hoje = new Date();
+        const dia = String(hoje.getDate()).padStart(2, "0");
+        const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+        const ano = hoje.getFullYear();
+        campoData.value = `${dia}-${mes}-${ano}`;
+      }
+    });
+  </script>
+
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/fornecedores.js"></script>
+</body>
+</html>

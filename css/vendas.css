@@ -1,0 +1,270 @@
+/* =========================
+   RESET / BASE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* topo da tela */
+}
+
+/* =========================
+   CARD PRINCIPAL
+========================= */
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 1522px;
+  margin: 30px auto 0 auto;
+  text-align: center;
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+.app-title {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #333;
+}
+
+/* =========================
+   FORMULÁRIOS
+========================= */
+.form {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: center; /* centraliza label e input */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+input.input,
+select.input {
+  width: 90%;
+  max-width: 400px;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  margin: 0 auto;
+  display: block;
+  text-align: left;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 5px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #555;
+}
+
+/* Botão cancelar igual ao registrar */
+.btn-cancelar {
+  background: #333;
+}
+
+.btn-cancelar:hover {
+  background: #555;
+}
+
+/* Centralizar botões do formulário */
+.form-group:last-child {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* =========================
+   LINKS
+========================= */
+.link {
+  display: block;
+  margin-top: 15px;
+  color: #333;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   TABELAS
+========================= */
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.tabela-fixed {
+  width: 100%;
+  min-width: 900px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.tabela-fixed th,
+.tabela-fixed td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.tabela-fixed th {
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Largura das colunas da tabela de vendas */
+.col-produto      { width: 390px; }
+.col-quantidade   { width: 170px; }
+.col-valor-unit   { width: 120px; }
+.col-valor-total  { width: 120px; }
+.col-data         { width: 170px; }
+.col-acoes        { width: 170px; }
+
+/* =========================
+   MODAL
+========================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  width: 400px;
+  max-width: 90%;
+}
+
+#modal-edicao h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+#modal-edicao .form-group {
+  text-align: center;
+}
+
+#modal-edicao label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+#modal-edicao .input {
+  width: 90%;
+  text-align: left;
+}
+
+/* =========================
+   MENSAGENS
+========================= */
+#mensagem {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  display: none;
+}
+
+#mensagem.sucesso { background: #d4edda; color: #155724; }
+#mensagem.erro { background: #f8d7da; color: #721c24; }
+#mensagem.info { background: #d1ecf1; color: #0c5460; }
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 768px) {
+  .card {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  input.input,
+  select.input {
+    width: 100%;
+  }
+
+  .form-group:last-child {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.tabela-container {
+  display: block; /* garante que tabela e paginação fiquem em coluna */
+  width: 100%;
+}
+
+.card .paginacao {
+  text-align: left !important; /* força alinhamento só da paginação */
+  display: block;
+}
+
+.paginacao {
+  margin-top: 10px;
+}
+
+.paginacao button {
+  margin: 2px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.paginacao button.ativo {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}

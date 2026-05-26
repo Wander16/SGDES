@@ -1,0 +1,153 @@
+/* Página de Suporte Técnico - estilo padrão */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Card principal */
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 400px;
+}
+
+/* Títulos */
+h1.app-title {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.descricao {
+  text-align: center;
+  margin-bottom: 20px;
+  color: 333;
+  font-size: 0.95rem;
+}
+
+/* Grid canais */
+.canais-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.canal {
+  background: #fff;
+  padding: 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.canal h2 {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.canal p {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: 333;
+}
+
+/* Botões centralizados e consistentes */
+.btn {
+  width: auto;               /* Largura automática */
+  display: block;            /* Permite centralizar */
+  margin: 10px auto 0 auto;  /* Centraliza horizontalmente com espaçamento em cima */
+  padding: 12px 25px;        /* Tamanho do botão */
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: normal;
+  font-size: 0.95rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: #555;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  background: #222;
+}
+
+/* Formulário */
+.form-contato {
+  background: #fff;
+  padding: 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 15px;
+}
+
+.form-contato h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+/* Botão do formulário centralizado */
+.btn-form {
+  width: auto;           /* Largura automática */
+  display: block;        /* Permite centralizar */
+  margin: 0 auto;        /* Centraliza horizontalmente */
+  padding: 12px 25px;    /* Mantém o padding */
+}
+
+
+/* Inputs e textarea */
+.form-group {
+  margin-bottom: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 95%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Link voltar */
+.link {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  color: #333;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Responsividade simples */
+@media (min-width: 600px) {
+  .canais-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.versao-sistema {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 1rem;
+}

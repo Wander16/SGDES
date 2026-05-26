@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerenciar Usuários</title>
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/recuperar.css" />
+  <link rel="stylesheet" href="css/usuarios.css" />
+  <link rel="stylesheet" href="css/usuarios.gerencia.css" />
+  
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Gerenciamento de Usuários</h1>
+
+    <!-- 🔎 Filtros -->
+    <form id="form-filtro-usuarios" class="form" autocomplete="off">
+      <div class="form-group">
+        <label for="filtro-nome">Nome:</label>
+        <input type="text" id="filtro-nome" name="filtro-nome" class="input" placeholder="Digite o nome" />
+      </div>
+
+      <div class="form-group">
+        <label for="filtro-email">E-mail:</label>
+        <input type="text" id="filtro-email" name="filtro-email" class="input" placeholder="Digite o e-mail" />
+      </div>
+
+      <div class="form-group">
+        <label for="filtro-cargo">Cargo:</label>
+        <input type="text" id="filtro-cargo" name="filtro-cargo" class="input" placeholder="Digite o cargo" />
+      </div>
+
+      <div class="form-group">
+        <label for="filtro-status">Status:</label>
+        <select id="filtro-status" name="filtro-status" class="input">
+          <option value="">Todos</option>
+          <option value="Ativo">Ativo</option>
+          <option value="Inativo">Inativo</option>
+        </select>
+      </div>
+    </form>
+
+    <!-- 📋 Container da tabela -->
+    <div class="tabela-container">
+      <table class="tabela tabela-fixed" id="lista-relatorio-usuarios">
+  <thead>
+    <tr>
+      <th class="centralizado">Nome</th>
+      <th class="centralizado">E-mail</th>
+      <th class="centralizado">Perfil</th>
+      <th class="centralizado">Cargo</th>
+      <th class="centralizado">Status</th>
+      <th class="centralizado">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Linhas preenchidas dinamicamente -->
+  </tbody>
+  </table>
+ <!-- Paginação --> 
+  <div id="paginacao" class="paginacao"></div>
+  </div>
+
+  <!-- 📦 Modal de edição -->
+  <div id="modal-edicao" class="modal">
+    <div class="modal-content">
+      <h2>Editar Usuário</h2>
+      <form id="form-edicao-usuario">
+        <input type="hidden" id="edit-index" />
+
+        <div class="form-group">
+          <label for="edit-nome">Nome:</label>
+          <input type="text" id="edit-nome" class="input" />
+        </div>
+
+        <div class="form-group">
+          <label for="edit-email">E-mail:</label>
+          <input type="email" id="edit-email" class="input" />
+        </div>
+
+        <div class="form-group">
+          <label for="edit-perfil">Perfil:</label>
+          <select id="edit-perfil" class="input">
+          <option value="Administrador">Administrador</option>
+          <option value="Usuário">Usuário</option>
+          </select>
+        </div>
+
+
+        <div class="form-group">
+          <label for="edit-cargo">Cargo:</label>
+          <input type="text" id="edit-cargo" class="input" />
+        </div>
+
+        <div class="form-group">
+          <label for="edit-status">Status:</label>
+          <select id="edit-status" class="input">
+            <option value="Ativo">Ativo</option>
+            <option value="Inativo">Inativo</option>
+          </select>
+        </div>
+
+       <div class="modal-actions">
+  <button type="submit" class="btn-modal">Salvar</button>
+  <button type="button" class="btn-modal btn-secondary" id="btn-cancelar">Cancelar</button>
+</div>
+      </form>
+    </div>
+  </div>
+        <div id="mensagem" style="display:none;"></div>
+
+  <!-- JS -->
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/usuarios.gerencia.js"></script>
+
+      <!-- 🔗 Navegação -->
+    <a class="link" href="usuarios.cadastro.html">Cadastrar Usuários</a>
+    <a class="link" href="usuarios.html">Voltar</a>
+    <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+  </main>
+</body>
+</html>

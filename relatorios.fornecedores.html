@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relatório de Fornecedores</title>
+  <link rel="stylesheet" href="css/relatorios.css" />
+  <link rel="stylesheet" href="css/relatorios.fornecedores.css" />
+
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Relatório de Fornecedores</h1>
+
+<!-- Filtros -->
+<section class="filtros">
+  <form id="form-filtro-fornecedores" class="form-filtros">
+
+    <div class="grupo">
+      <label>Período de Cadastro</label>
+      <div class="inline">
+        <input type="date" id="data-inicio">
+        <span>até</span>
+        <input type="date" id="data-fim">
+      </div>
+    </div>
+
+    <div class="grupo grande">
+      <label for="filtro-nome">Nome</label>
+      <input type="text" id="filtro-nome" placeholder="Digite o nome do fornecedor">
+    </div>
+
+    <div class="grupo">
+      <label for="filtro-cnpj">CNPJ</label>
+      <input type="text" id="filtro-cnpj" placeholder="Digite o CNPJ do fornecedor">
+    </div>
+
+    <div class="grupo">
+      <label for="filtro-telefone">Telefone</label>
+      <input type="text" id="filtro-telefone" placeholder="Digite o telefone do fornecedor">
+    </div>
+
+    <div class="grupo">
+      <label>Status</label>
+      <select id="filtro-status">
+        <option value="">Todos</option>
+        <option value="Ativo">Ativo</option>
+        <option value="Inativo">Inativo</option>
+      </select>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="btn btn-definir">Gerar Relatório</button>
+      <button type="reset" class="btn btn-definir">Limpar</button>
+    </div>
+
+  </form>
+</section>
+
+    <!-- Resultados -->
+    <section class="resultados">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>CNPJ</th>
+            <th>Status</th>
+            <th>Telefone</th>
+            <th>Data de Cadastro</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-fornecedores">
+          <!-- Linhas preenchidas dinamicamente -->
+        </tbody>
+      </table>
+
+      <!-- Total de Fornecedores -->
+      <p id="total-usuarios"><strong>Total de Fornecedores:</strong> 0</p>
+    </section>
+
+    <div class="paginacao"></div>
+
+    <!-- Ações -->
+    <section class="acoes-relatorio">
+      <button class="btn btn-definir">Exportar PDF</button>
+      <button class="btn btn-definir">Exportar Excel</button>
+      <button class="btn btn-definir">Gerar Gráfico</button>
+    </section>
+
+    <!-- Área do gráfico -->
+    <section class="grafico">
+      <canvas id="graficoFornecedores"></canvas>
+    </section>
+
+    <a class="link" href="relatorios.html">Voltar</a>
+    <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+  </main>
+
+  <!-- Bibliotecas externas necessárias -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Seu JS -->
+  <script src="js/auditoria.js"></script> 
+  <script src="js/auth.js"></script>
+  <script src="js/relatorios.fornecedores.js"></script>
+</body>
+</html>

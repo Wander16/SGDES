@@ -1,0 +1,221 @@
+/* =========================
+   CARDS
+   ========================= */
+.card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 1250px;
+  text-align: center;
+  margin: auto;
+  
+}
+
+/* =========================
+   BOTÕES GLOBAIS DA PÁGINA (fora do modal)
+   ========================= */
+.btn {
+  display: inline-block;
+  width: 15%;
+  padding: 10px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background-color: #555;
+}
+
+/* =========================
+   INPUTS E SELECTS GLOBAIS
+   ========================= */
+input.input,
+select.input {
+  width: 45%;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+/* Labels dos formulários fora do modal */
+.card label {
+  display: block;
+  margin-bottom: 0px;
+  font-weight: normal;
+  text-align: center;
+}
+
+
+/* =========================
+   TABELAS
+   ========================= */
+.tabela th,
+.tabela td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* =========================
+   MENSAGENS
+   ========================= */
+.mensagens {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.mensagem {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 4px;
+  margin: 5px;
+  font-size: 14px;
+  font-weight: normal;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.mensagem.sucesso { background-color: #28a745; color: #fff; }
+.mensagem.edicao { background-color: #007bff; color: #fff; }
+.mensagem.exclusao { background-color: #dc3545; color: #fff; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   MENSAGEM FIXA
+   ========================= */
+#mensagem {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 9999;
+  display: none;
+}
+
+#mensagem.sucesso { background-color: #4CAF50; color: #fff; }
+#mensagem.erro    { background-color: #f44336; color: #fff; }
+#mensagem.info    { background-color: #2196F3; color: #fff; }
+
+/* =========================
+   MODAL PADRONIZADO
+   ========================= */
+
+/* Modal ocupa toda a tela */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Caixa branca centralizada */
+.modal .modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+/* Títulos e labels do modal */
+.modal h2 {
+  text-align: center;
+}
+
+.modal label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: normal;
+  text-align: center;
+}
+
+/* Grupos de campo dentro do modal */
+.modal .form-group {
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Inputs e selects dentro do modal */
+.modal .input {
+  width: 80%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+/* Container de botões do modal */
+.modal .modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* Botões do modal (Salvar e Cancelar) */
+.modal .btn-modal {
+  padding: 10px 20px;
+  background-color: #333; /* mesma cor para ambos */
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+  width: 156px; /* tamanho padronizado */
+}
+
+.modal .btn-modal:hover {
+  background-color: #555;
+}
+  
+.tabela-container {
+  display: block; /* garante que tabela e paginação fiquem em coluna */
+  width: 100%;
+}
+
+.card .paginacao {
+  text-align: left !important; /* força alinhamento só da paginação */
+  display: block;
+}
+
+.paginacao {
+  margin-top: 10px;
+}
+
+.paginacao button {
+  margin: 2px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.paginacao button.ativo {
+  background-color: #007bff;
+  color: white;
+  font-weight: bold;
+}
+

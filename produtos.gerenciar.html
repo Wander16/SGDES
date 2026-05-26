@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerenciar Produtos</title>
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/recuperar.css" />
+  <link rel="stylesheet" href="css/produtos.css" />
+  <link rel="stylesheet" href="css/produtos.gerencia.css" />
+</head>
+<body class="auth">
+  <main class="card">
+    <h1 class="app-title">Gerenciamento de Produtos</h1>
+
+    <!-- Área de mensagens (sucesso | erro | info) -->
+    <div id="mensagem" style="display:none;"></div>
+
+    <!-- Filtros -->
+    <form id="form-filtro-produtos" class="form" autocomplete="off">
+      <div class="form-group">
+        <label for="filtro-nome">Nome do Produto:</label>
+        <input type="text" id="filtro-nome" name="filtro-nome" class="input" placeholder="Digite o nome" />
+      </div>
+
+      <div class="form-group">
+        <label for="filtro-categoria">Categoria:</label>
+        <input type="text" id="filtro-categoria" name="filtro-categoria" class="input" placeholder="Digite a categoria" />
+      </div>
+
+      <div class="form-group">
+        <label for="filtro-status">Status:</label>
+        <select id="filtro-status" name="filtro-status" class="input">
+          <option value="">Todos</option>
+          <option value="Disponível">Disponível</option>
+          <option value="Indisponível">Indisponível</option>
+        </select>
+      </div>
+    </form>
+
+    <!-- Tabela -->
+    <div class="tabela-container">
+      <table class="tabela tabela-fixed">
+        <thead>
+          <tr>
+            <th class="col-nome">Produto</th>
+            <th class="col-codigo">Código</th>
+            <th class="col-categoria">Categoria</th>
+            <th class="col-lote">Lote</th> 
+            <th class="col-vencimento">Data de Vencimento</th> 
+            <th class="col-valor">Valor</th>
+            <th class="col-status">Status</th>
+            <th class="col-acoes">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista-relatorio-produtos">
+          <!-- Produtos serão carregados dinamicamente do LocalStorage -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Modal de Edição de Produto -->
+    <div id="modal-edicao-produto" class="modal" style="display:none;">
+      <div class="modal-content">
+        <h2>Editar Produto</h2>
+        <form id="form-edicao-produto">
+          <input type="hidden" id="edit-index" />
+
+          <div class="form-group">
+            <label for="edit-nome">Nome:</label>
+            <input type="text" id="edit-nome" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-codigo">Código:</label>
+            <input type="text" id="edit-codigo" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-categoria">Categoria:</label>
+            <input type="text" id="edit-categoria" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-lote">Lote:</label>
+            <input type="text" id="edit-lote" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-vencimento">Data de Vencimento:</label>
+            <input type="date" id="edit-vencimento" class="input" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-valor">Valor:</label>
+            <input type="number" id="edit-valor" class="input" min="0" step="0.01" required />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-status">Status:</label>
+            <select id="edit-status" class="input" required>
+              <option value="Disponível">Disponível</option>
+              <option value="Indisponível">Indisponível</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-modal">Salvar</button>
+            <button type="button" id="btn-cancelar-produto" class="btn-modal">Cancelar</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <a class="link" href="produtos.cadastro.html">Cadastrar Produtos</a>
+    <a class="link" href="produtos.html">Voltar</a>
+    <a class="link" href="dashboard.html">Voltar ao Dashboard</a>
+  </main>
+
+  <script src="js/auditoria.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/produtos.gerencia.js"></script>
+</body>
+</html>
+

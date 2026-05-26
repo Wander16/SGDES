@@ -1,0 +1,169 @@
+/* Fornecedores */
+body.auth {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 397px;
+  text-align: center;
+}
+
+.app-title {
+  margin-bottom: 20px;
+}
+
+.descricao {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.form-row .btn {
+  flex: 1;
+}
+
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 10px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background: #555;
+}
+
+.link {
+  display: block;
+  margin-top: 15px;
+  color: #333;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+
+/*Fornecedores Gerenciar*/
+/* Container da tabela com rolagem horizontal */
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+/* Tabela com layout fixo */
+.tabela-fixed {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  min-width: 900px; /* força rolagem em telas estreitas */
+}
+
+.tabela-fixed th,
+.tabela-fixed td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: center;
+  white-space: normal;     /* permite quebra de linha */
+  word-break: break-word;  /* quebra palavras longas */
+}
+
+/* Cabeçalho */
+.tabela-fixed th {
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Larguras por coluna */
+.col-nome      { width: 220px; }
+.col-cnpj      { width: 160px; }
+.col-telefone  { width: 140px; }
+.col-email     { width: 220px; }
+.col-endereco  { width: 240px; }
+.col-acoes     { width: 140px; }
+
+/* Botões de ação */
+.btn-acao {
+  padding: 6px 10px;
+  margin: 0 4px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-acao:hover { background: #555; }
+.btn-acao.excluir { background: #a00; }
+.btn-acao.excluir:hover { background: #c00; }
+
+
+.input {
+  width: 100%;              /* todos os campos ocupam a mesma largura */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;   /* garante que padding não aumente a largura */
+  font-size: 14px;
+}
+
+/* remove estilos nativos diferentes em input tel */
+input[type="tel"] {
+  appearance: none;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+}
+
+#mensagem {
+  position: fixed;       /* fica fixo na tela */
+  top: 50%;              /* centraliza verticalmente */
+  left: 50%;             /* centraliza horizontalmente */
+  transform: translate(-50%, -50%); /* ajusta o ponto de referência */
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 9999;         /* fica acima de tudo */
+}
+
+/* Estilo para sucesso */
+#mensagem.sucesso {
+  background-color: #4CAF50;
+  color: #fff;
+}
+
+/* Estilo para erro */
+#mensagem.erro {
+  background-color: #f44336;
+  color: #fff;
+}
+
+/* Estilo para info */
+#mensagem.info {
+  background-color: #2196F3; /* azul */
+  color: #fff;
+}

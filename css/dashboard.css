@@ -1,0 +1,26 @@
+
+
+/* MENU PRINCIPAL (Dashboard) */
+.menu ul {
+  list-style: none;       /* Remove bolinhas da lista */
+  padding: 0;
+  margin: 20px 0;
+}
+
+.menu li {
+  margin: 10px 0;
+}
+
+.menu a {
+  display: block;
+  padding: 10px;
+  background: #333;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.menu a:hover {
+  background: #555;
+}
